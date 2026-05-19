@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agent Chat</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <div class="header-row">
+          <div>
+            <h1>Agent Chat</h1>
+            <div class="meta">Anthropic Agent SDK · AgentMail</div>
+          </div>
+          <button id="reset" class="reset-btn" type="button">Reset</button>
+        </div>
+      </header>
+      <main id="messages" class="messages" aria-live="polite"></main>
+      <form id="composer" class="composer">
+        <textarea
+          id="input"
+          placeholder="Ask anything. Try: 'Email alice@example.com to say hi'"
+          rows="2"
+          autofocus
+        ></textarea>
+        <button id="send" type="submit">Send</button>
+      </form>
+    </div>
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>

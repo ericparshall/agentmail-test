@@ -1,0 +1,33 @@
+{
+  "name": "agentmail-test",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Agent SDK chat app with AgentMail email + webhook",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "start": "tsx src/server.ts",
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "ngrok": "bash dev/scripts/ngrok.sh",
+    "create-inbox": "tsx dev/scripts/create-inbox.ts",
+    "register-webhook": "tsx dev/scripts/register-webhook.ts",
+    "list-webhooks": "tsx dev/scripts/list-webhooks.ts",
+    "delete-webhook": "tsx dev/scripts/delete-webhook.ts",
+    "send-test": "tsx dev/scripts/send-test-email.ts",
+    "post-test-webhook": "tsx dev/scripts/post-test-webhook.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/claude-agent-sdk": "^0.1.0",
+    "agentmail": "^0.0.41",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/node": "^22.10.5",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}

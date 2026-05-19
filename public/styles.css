@@ -1,0 +1,219 @@
+:root {
+  --bg: #0f1115;
+  --panel: #161922;
+  --panel-2: #1d2230;
+  --text: #e6e7eb;
+  --muted: #8b90a0;
+  --accent: #c98a5b;
+  --user: #2b3142;
+  --assistant: #1a1f2c;
+  --tool: #14202a;
+  --border: #262b39;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  font-size: 15px;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  max-width: 880px;
+  margin: 0 auto;
+  border-left: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+}
+
+.header {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+  background: var(--panel);
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.reset-btn {
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  padding: 6px 12px;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.reset-btn:hover {
+  background: var(--panel-2);
+  color: var(--text);
+}
+
+.meta {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.msg {
+  max-width: 88%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  border: 1px solid var(--border);
+}
+
+.msg.user {
+  align-self: flex-end;
+  background: var(--user);
+}
+
+.msg.assistant {
+  align-self: flex-start;
+  background: var(--assistant);
+}
+
+.msg.subagent {
+  align-self: flex-start;
+  background: var(--panel-2);
+  border-left: 3px solid var(--accent);
+  font-size: 14px;
+  opacity: 0.92;
+}
+
+.msg.tool {
+  align-self: flex-start;
+  background: var(--tool);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12.5px;
+  color: #b9c0d0;
+}
+
+.msg.error {
+  align-self: stretch;
+  background: #2a1212;
+  border-color: #5a1f1f;
+  color: #ffb1b1;
+}
+
+.msg.event {
+  align-self: stretch;
+  background: #182233;
+  border-color: #2c3a55;
+  font-size: 13.5px;
+}
+
+.msg.system {
+  align-self: stretch;
+  background: #1a1d28;
+  border-color: #2a2f3d;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+.msg.assistant.pending {
+  border-left: 3px solid var(--accent);
+}
+
+.msg .ts {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 6px;
+}
+
+.msg .label {
+  display: block;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.composer {
+  display: flex;
+  gap: 8px;
+  padding: 12px;
+  border-top: 1px solid var(--border);
+  background: var(--panel);
+}
+
+.composer textarea {
+  flex: 1;
+  resize: none;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 10px 12px;
+  border-radius: 10px;
+  font: inherit;
+  outline: none;
+}
+
+.composer textarea:focus {
+  border-color: var(--accent);
+}
+
+.composer button {
+  background: var(--accent);
+  color: #14161c;
+  border: none;
+  padding: 0 18px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.composer button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+details.tool-details {
+  margin-top: 4px;
+}
+
+details.tool-details summary {
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+details.tool-details pre {
+  margin: 6px 0 0;
+  padding: 8px;
+  background: #0c1018;
+  border-radius: 6px;
+  font-size: 12px;
+  overflow-x: auto;
+}
